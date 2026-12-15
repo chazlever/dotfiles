@@ -90,6 +90,12 @@ set -g @dracula-cpu-usage-label "\uf2db"
 set -g @dracula-ram-usage-label "\uefc5"
 set -g @dracula-border-contrast true
 
+# Battery: Nerd Font icon for charge level and status, plug icon (nf-fa-plug) when there's no battery.
+# Works on Linux (sysfs/acpi) and macOS (pmset).
+set -g @dracula-battery-label false
+set -g @dracula-show-battery-status true
+set -g @dracula-no-battery-label "\uf1e6"
+
 # Derive dotfiles path from tmux.conf symlink
 run 'tmux set-environment -g DOTFILES "$(dirname "$(dirname "$(readlink ~/.tmux.conf)")")"'
 run 'tmux set-environment -g TMUX_PLUGIN_MANAGER_PATH "$(dirname "$(dirname "$(readlink ~/.tmux.conf)")")/tmux/plugins/"'
