@@ -1,4 +1,5 @@
 vim/.netrwhist
-tmux/plugins
+tmux/plugins/*
+!tmux/plugins/tpm
 git/gitconfig.local.symlink
 .claude/
