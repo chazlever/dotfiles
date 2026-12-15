@@ -102,3 +102,6 @@ if "test ! -d #{TMUX_PLUGIN_MANAGER_PATH}/tmux-sensible" \
 
 # Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
 run '#{TMUX_PLUGIN_MANAGER_PATH}/tpm/tpm'
+
+# tmux 3.8 underlines the current window by default; Dracula does not override it
+set -g window-status-current-style default
