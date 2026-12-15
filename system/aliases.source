@@ -6,15 +6,29 @@ fi
 
 alias timestamp="date +%Y%m%d-%H%M-%s"
 
-# shellcheck disable=SC2139
-alias ls="ls -h ${COLOR}"  # enable colorized listings
-alias ls.='ls -d .*'       # list hidden files
-alias lsa='ls -la'         # list all files 
-alias ll='ls -l'           # long listing of files
-alias ll.='ls -ld .*'      # long listing of hidden files
-alias lla='ls -la'         # long list of all files
-alias lsd='ls -Ud'         # list directories as files
-alias lld='ls -lUd'        # long listing of directories as files
+if command -v eza &>/dev/null; then
+  # Omarchy-style eza listings (icons need a Nerd Font in the terminal)
+  alias ls='eza --group-directories-first --icons=auto'  # list files with icons
+  alias ls.='ls -d .*'                                   # list hidden files
+  alias lsa='ls -a'                                      # list all files
+  alias ll='ls -l'                                       # long listing of files
+  alias ll.='ll -d .*'                                   # long listing of hidden files
+  alias lla='ll -a'                                      # long list of all files
+  alias lsd='ls -d'                                      # list directories as files
+  alias lld='ll -d'                                      # long listing of directories as files
+  alias lt='eza --tree --level=2 --long --icons --git'   # tree view with git status
+  alias lta='lt -a'                                      # tree view including hidden files
+else
+  # shellcheck disable=SC2139
+  alias ls="ls -h ${COLOR}"  # enable colorized listings
+  alias ls.='ls -d .*'       # list hidden files
+  alias lsa='ls -a'          # list all files
+  alias ll='ls -l'           # long listing of files
+  alias ll.='ls -ld .*'      # long listing of hidden files
+  alias lla='ls -la'         # long list of all files
+  alias lsd='ls -Ud'         # list directories as files
+  alias lld='ls -lUd'        # long listing of directories as files
+fi
 
 alias grep='grep --color'   # enable colorized results
 alias egrep='egrep --color' # enable colorized results
