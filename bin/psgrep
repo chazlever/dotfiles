@@ -19,7 +19,6 @@
 PS_CMD="$(which ps)"
 PS_OPTS="ux"
 GREP_CMD="$(which grep)"
-GREP_OPTS=""
 
 PSGREP_VERSION="1.0.6"
 
@@ -69,11 +68,15 @@ while getopts "nablso:iephv" opt; do
         i) GREP_CMD="${GREP_CMD} -i";;
         e) GREP_CMD="${GREP_CMD} -E";;
         p) GREP_CMD="${GREP_CMD} -P";;
+        *) echo "Try '$0 -h' for help." >&2; exit 1;;
     esac
 done
 
 # now the actual execution
+# PS_OPTS and GREP_CMD hold flags that must split into separate words.
+# shellcheck disable=SC2086
 HEADER=$($PS_CMD $PS_OPTS | head -n1)
+# shellcheck disable=SC2086
 RESULT=$($PS_CMD $PS_OPTS | $GREP_CMD -- "${*:$OPTIND}" | $GREP_CMD -v "$GREP_CMD" | $GREP_CMD -v "$0")
 if [ "$RESULT" ]; then
     [ ! "$NO_HEADER" ] && echo "$HEADER"
