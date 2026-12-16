@@ -1,3 +1,20 @@
 #! /bin/bash
+# Show which recursive resolver your DNS queries leave through, and whether it
+# forwards your subnet upstream (EDNS Client Subnet), via Google's
+# o-o.myaddr.l.google.com TXT record.
+#
+# Usage: dnsinfo [@server]   e.g. dnsinfo @1.1.1.1
 
-dig -t txt +short edns-client-sub.net | sed 's/"//g' | sed "s/'/\"/g" | jq
+answer=$(dig +short +tries=2 +time=3 -t txt o-o.myaddr.l.google.com "$@") || answer=
+answer=$(tr -d '"' <<<"$answer")
+
+if [[ -z $answer ]]; then
+  echo "dnsinfo: no answer from o-o.myaddr.l.google.com${1:+ via $1}" >&2
+  exit 1
+fi
+
+resolver=$(grep -v '^edns0-client-subnet' <<<"$answer")
+ecs=$(sed -n 's/^edns0-client-subnet //p' <<<"$answer")
+
+echo "resolver: ${resolver:-unknown}"
+echo "ecs:      ${ecs:-not sent}"
