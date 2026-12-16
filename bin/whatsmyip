@@ -1,8 +1,17 @@
 #!/bin/bash
+# Print your public IP address as seen by icanhazip.com.
+#
+# Usage: whatsmyip [-4|-6]   (default: whichever protocol curl picks)
 
-if [ ! -z $(which curl) ]; then
-   curl --silent icanhazip.com
-else
-  echo "error: curl could not be found on in PATH"
+case "$1" in
+  -4|-6) family=$1 ;;
+  "")    family= ;;
+  *)     echo "usage: $(basename "$0") [-4|-6]" >&2; exit 1 ;;
+esac
+
+if ! command -v curl >/dev/null; then
+  echo "error: curl could not be found in PATH" >&2
   exit 1
 fi
+
+curl --silent --show-error --fail --max-time 10 ${family:+"$family"} https://icanhazip.com
